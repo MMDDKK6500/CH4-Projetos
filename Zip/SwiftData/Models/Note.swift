@@ -10,10 +10,11 @@ public import Foundation
 public import SwiftData
 
 @Model public class Note {
-    var date: Date
-    var id_note: UUID
-    var text: String
-    var title: String
+    var date: Date = Date()
+    var id_note: UUID = UUID()
+    var text: String = ""
+    var title: String = ""
+    var project: Project?
 
     public init(date: Date, id_note: UUID, text: String, title: String) {
         self.date = date

@@ -74,6 +74,13 @@ struct HomeView: View {
                                 }
                             }
                             .clipShape(.rect(cornerRadius: 26))
+                            .contextMenu {
+                                Button("Desfavoritar", systemImage: "star.slash", role: .destructive) {
+                                    withAnimation(.easeInOut) {
+                                        project.favorite.toggle()
+                                    }
+                                }
+                            }
                         }
 
                         LazyVGrid(
@@ -104,6 +111,17 @@ struct HomeView: View {
                                     }
                                 }
                                 .clipShape(.rect(cornerRadius: 26))
+                                .contextMenu {
+                                    
+                                    Button("Favoritar", systemImage: "star") {
+                                        withAnimation(.easeInOut) {
+                                            project.favorite.toggle()
+                                        }
+                                    }
+                                    .foregroundStyle(
+                                        .tint
+                                    )
+                                }
                             }
                         }
                     }

@@ -221,6 +221,16 @@
         }
       }
     },
+    "Desfavoritar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unfavorite"
+          }
+        }
+      }
+    },
     "Dia Inteiro" : {
       "localizations" : {
         "en" : {

@@ -44,7 +44,7 @@ struct PostIt: View {
             }
             HStack {
                 Spacer()
-                Text(task.status.toString)
+                Text(task.status!.toString)
                     .font(.footnote)
                     .bold()
                     .foregroundColor(.white)
@@ -84,7 +84,7 @@ struct PostIt: View {
 
         }
         .sheet(isPresented: $editTask) {
-            EditTask(project: task.project, task: task)
+            EditTask(project: task.project!, task: task)
         }
         .alert("Confirmação", isPresented: $confirmationShown) {
             Button("Deletar", role: .destructive) {
