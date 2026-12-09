@@ -36,7 +36,7 @@ class NewTaskViewModel {
             self.endDate = task!.end
             self.toggleAllDay = task!.isAllDay
             self.colorValue = Int(task!.color)
-            self.selectionStatus = task!.status
+            self.selectionStatus = task!.status!
         }
     }
 
@@ -66,7 +66,7 @@ class NewTaskViewModel {
 
         moc.insert(task)
 
-        project.tasks.append(task)
+        project.tasks!.append(task)
 
         do {
             try moc.save()

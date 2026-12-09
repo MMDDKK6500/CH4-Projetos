@@ -11,17 +11,25 @@ public import SwiftData
 
 @Model public class Project {
     var color: Int64 = 0
-    var descriptionText: String
-    var end: Date
+    var descriptionText: String = ""
+    var end: Date = Date()
     var favorite: Bool = false
-    var id_project: UUID
-    var name: String
-    var start: Date
+    var id_project: UUID = UUID()
+    var name: String = ""
+    var start: Date = Date()
 
     @Attribute(.externalStorage) var image: Data?
 
-    @Relationship(deleteRule: .cascade) var tasks: [ProjectTask]
-    @Relationship(deleteRule: .cascade) var notes: [Note]
+    @Relationship(deleteRule: .cascade) var tasks: [ProjectTask]?
+    @Relationship(deleteRule: .cascade) var notes: [Note]?
+    
+    var unwrappedTasks: [ProjectTask] {
+        tasks ?? []
+    }
+    
+    var unwrappedNotes: [Note] {
+        notes ?? []
+    }
 
     public init(
         descriptionText: String,

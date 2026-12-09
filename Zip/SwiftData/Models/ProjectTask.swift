@@ -10,15 +10,15 @@ public import Foundation
 public import SwiftData
 
 @Model public class ProjectTask {
-    var color: Int64
-    var end: Date
-    var id_task: UUID
-    var isAllDay: Bool
-    var start: Date
-    var status: TaskStatus
-    var text: String
-    var title: String
-    var project: Project
+    var color: Int64 = 0
+    var end: Date = Date()
+    var id_task: UUID = UUID()
+    var isAllDay: Bool = false
+    var start: Date = Date()
+    var status: TaskStatus?
+    var text: String = ""
+    var title: String = ""
+    var project: Project?
 
     public init(
         color: Int,

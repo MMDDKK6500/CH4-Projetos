@@ -25,11 +25,11 @@ class ProjectViewModel {
     var backgroundColor: Color = .clear
 
     var filteredTasks: [ProjectTask] {
-        project.tasks.filter { $0.status == segmented }
+        project.unwrappedTasks.filter { $0.status == segmented }
     }
 
     var dailyNotes: [Note] {
-        project.notes.filter { note in
+        project.unwrappedNotes.filter { note in
             return Calendar.current.isDate(selectedDate, inSameDayAs: note.date)
         }
     }

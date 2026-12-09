@@ -172,7 +172,7 @@ class CustomCalendarViewModel {
     func hasTask(on day: Int) -> Bool {
         let targetDate = date(withDay: day)
 
-        return project.tasks.contains(where: { (task: ProjectTask) -> Bool in
+        return project.unwrappedTasks.contains(where: { (task: ProjectTask) -> Bool in
 
             return calendar.isDate(task.end, inSameDayAs: targetDate)
         })
@@ -181,7 +181,7 @@ class CustomCalendarViewModel {
     func hasNote(on day: Int) -> Bool {
         let targetDate = date(withDay: day)
 
-        return project.notes.contains(where: { (note: Note) -> Bool in
+        return project.unwrappedNotes.contains(where: { (note: Note) -> Bool in
 
             return calendar.isDate(note.date, inSameDayAs: targetDate)
         })
