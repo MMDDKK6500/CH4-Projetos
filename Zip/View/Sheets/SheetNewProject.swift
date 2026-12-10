@@ -128,6 +128,7 @@ struct SheetNewProject: View {
                     }
                     HStack {
                         Text("Começa")
+                        Spacer()
                         DatePicker("Início do projeto", selection: $startDate).labelsHidden()
                             .onChange(of: [startDate, endDate]) {
                                 if endDate < startDate {
@@ -137,6 +138,7 @@ struct SheetNewProject: View {
                     }
                     HStack {
                         Text("Termina")
+                        Spacer()
                         DatePicker("Término do projeto", selection: $endDate).labelsHidden()
                     }
                 }
