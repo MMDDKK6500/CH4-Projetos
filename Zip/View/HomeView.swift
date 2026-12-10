@@ -109,6 +109,7 @@ struct HomeView: View {
                                         )
                                         .resizable()
                                         .scaledToFill()
+                                        .accessibilityHidden(true)
                                     }
                                 }
                                 .clipShape(.rect(cornerRadius: 26))

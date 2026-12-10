@@ -66,7 +66,9 @@ struct PostIt: View {
         )
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(task.title)
-        .accessibilityValue("\(viewModel.subtitle), \(task.text), \(task.status?.toString ?? "")")
+        .accessibilityValue( 
+            Text("\(viewModel.subtitle), \(task.text), \(Text(task.status?.toString ?? ""))")
+        )
         .accessibilityAction(named: Text("Editar tarefa")) { editTask = true }
         .accessibilityAction(named: Text("Marcar como a fazer")) { updateTaskStatus(to: .toDo) }
         .accessibilityAction(named: Text("Marcar como em andamento")) { updateTaskStatus(to: .inProgress) }
