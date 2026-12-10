@@ -11,6 +11,22 @@
         }
       }
     },
+    "%@, %@, %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%1$@, %2$@, %3$@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, %2$@, %3$@"
+          }
+        }
+      }
+    },
     "%lld" : {
       "localizations" : {
         "en" : {
@@ -27,6 +43,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "To do"
+          }
+        }
+      }
+    },
+    "Adicionar foto do projeto" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Add Project Photo"
+          }
+        }
+      }
+    },
+    "Adicionar tarefa ou anotação" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Add Task or Note"
+          }
+        }
+      }
+    },
+    "Alterar foto do projeto" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Change Project Photo"
           }
         }
       }
@@ -61,6 +107,16 @@
         }
       }
     },
+    "Ativa ou desativa o favorito" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Turns the favorite on or off"
+          }
+        }
+      }
+    },
     "Bem-Vindo ao Zip" : {
       "localizations" : {
         "en" : {
@@ -91,6 +147,16 @@
         }
       }
     },
+    "Compartilhar anotação" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Share Note"
+          }
+        }
+      }
+    },
     "Concluído" : {
       "localizations" : {
         "en" : {
@@ -107,6 +173,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Confirmation"
+          }
+        }
+      }
+    },
+    "Conteúdo da anotação" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Note Content"
           }
         }
       }
@@ -171,6 +247,16 @@
         }
       }
     },
+    "Deletar tarefa" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Delete Task"
+          }
+        }
+      }
+    },
     "Deletar Tarefa" : {
       "localizations" : {
         "en" : {
@@ -187,6 +273,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Note Description"
+          }
+        }
+      }
+    },
+    "Descrição da tarefa" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Task Description"
           }
         }
       }
@@ -227,6 +323,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Unfavorite"
+          }
+        }
+      }
+    },
+    "Dia inteiro" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Whole day"
           }
         }
       }
@@ -362,12 +468,52 @@
         }
       }
     },
+    "Favoritar projeto" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Favorite Project"
+          }
+        }
+      }
+    },
+    "Filtrar projetos" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Filter Projects"
+          }
+        }
+      }
+    },
     "Finais de Semana" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Weekends"
+          }
+        }
+      }
+    },
+    "Início da tarefa" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Task Start"
+          }
+        }
+      }
+    },
+    "Início do projeto" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Project Start"
           }
         }
       }
@@ -382,12 +528,52 @@
         }
       }
     },
+    "Marcar como a fazer" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Mark as To Do"
+          }
+        }
+      }
+    },
+    "Marcar como concluído" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Mark as Finished"
+          }
+        }
+      }
+    },
+    "Marcar como em andamento" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Mark as Ongoing"
+          }
+        }
+      }
+    },
     "Mensalmente" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Monthly"
+          }
+        }
+      }
+    },
+    "Mês anterior" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Previous Month"
           }
         }
       }
@@ -408,6 +594,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Show Less"
+          }
+        }
+      }
+    },
+    "Não" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "No"
           }
         }
       }
@@ -463,6 +659,16 @@
         }
       }
     },
+    "Novo projeto" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "New Project"
+          }
+        }
+      }
+    },
     "Novo Projeto" : {
       "localizations" : {
         "en" : {
@@ -489,6 +695,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "OK"
+          }
+        }
+      }
+    },
+    "Opções do projeto" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Project Options"
           }
         }
       }
@@ -544,6 +760,22 @@
         }
       }
     },
+    "Prazo final: %@%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Deadline: %1$@%2$@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Prazo final: %1$@%2$@"
+          }
+        }
+      }
+    },
     "Projetos atuais" : {
       "localizations" : {
         "en" : {
@@ -570,6 +802,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Future Projects"
+          }
+        }
+      }
+    },
+    "Próximo mês" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Next Month"
           }
         }
       }
@@ -628,6 +870,16 @@
         }
       }
     },
+    "Salvar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Save"
+          }
+        }
+      }
+    },
     "SEG" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -661,6 +913,7 @@
       }
     },
     "Share" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -670,11 +923,31 @@
         }
       }
     },
+    "Sim" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Yes"
+          }
+        }
+      }
+    },
     "Status da Tarefa" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
+            "value" : "Task Status"
+          }
+        }
+      }
+    },
+    "Status das tarefas" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
             "value" : "Task Status"
           }
         }
@@ -717,6 +990,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ends"
+          }
+        }
+      }
+    },
+    "Término da tarefa" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Task End"
+          }
+        }
+      }
+    },
+    "Término do projeto" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Project End"
+          }
+        }
+      }
+    },
+    "Tipo de conteúdo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Content Type"
           }
         }
       }
@@ -832,5 +1135,5 @@
       }
     }
   },
-  "version" : "1.2"
+  "version" : "1.3"
 }

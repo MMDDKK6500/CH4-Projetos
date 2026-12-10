@@ -44,6 +44,8 @@ struct ColorPickerView: View {
                         }
                     }
             }
+            .accessibilityLabel("Cor")
+            .accessibilityValue(ColorEnum(rawValue: colorValue)!.name)
         }
     }
 }

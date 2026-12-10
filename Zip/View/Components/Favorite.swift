@@ -26,5 +26,8 @@ struct Favorite: View {
                     .font(.body.bold())
             }
         }
+        .accessibilityLabel("Favoritar projeto")
+        .accessibilityValue(isFavorite ? "Sim" : "Não")
+        .accessibilityHint("Ativa ou desativa o favorito")
     }
 }

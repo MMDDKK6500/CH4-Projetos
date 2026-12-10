@@ -43,6 +43,7 @@ struct NoteView: View {
             Spacer()
 
             TextEditor(text: $noteText)
+                .accessibilityLabel("Conteúdo da anotação")
                 .ignoresSafeArea()
                 .scrollContentBackground(.hidden)
 
@@ -85,7 +86,7 @@ struct NoteView: View {
                 ShareLink(
                     item: noteText,
                     label: {
-                        Label("Share", systemImage: "square.and.arrow.up")
+                        Label("Compartilhar anotação", systemImage: "square.and.arrow.up")
                     }
                 )
                 .tint(.primary)

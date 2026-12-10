@@ -23,7 +23,7 @@ struct SheetCreation: View {
 
                 Spacer()
 
-                Picker("", selection: $segmented) {
+                Picker("Tipo de conteúdo", selection: $segmented) {
                     Text("Tarefa").tag(0)
                     Text("Anotação").tag(1)
                 }

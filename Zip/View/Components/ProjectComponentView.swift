@@ -52,6 +52,9 @@ struct ProjectComponentView: View {
         )
         .padding()
         .contentShape(Rectangle())
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(project.name)
+        .accessibilityValue("Prazo final: \(project.end.formatted(date: .complete, time: .omitted))\(project.favorite ? ", Favorito" : "")")
         .modifier { content in
             if #available(iOS 26, *) {
                 content.glassEffect(.clear, in: RoundedRectangle(cornerRadius: 26))

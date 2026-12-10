@@ -13,6 +13,7 @@ struct HomeView: View {
     @State var vm: HomeViewModel = HomeViewModel()
     @Environment(\.modelContext) private var context
     @State var showStarAnimation = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     @Query(sort: \Project.start, order: .forward)
     var projects: [Project]
@@ -131,7 +132,7 @@ struct HomeView: View {
         }
         .toolbar {
             ToolbarItemGroup(placement: .topBarTrailing) {
-                Button("", systemImage: "plus") {
+                Button("Novo projeto", systemImage: "plus") {
                     newProject.toggle()
                 }
                 Menu {
@@ -153,6 +154,7 @@ struct HomeView: View {
                 } label: {
                     Image(systemName: "line.3.horizontal.decrease")
                 }
+                .accessibilityLabel("Filtrar projetos")
             }
         }
         .navigationDestination(for: Project.self) { project in
@@ -164,7 +166,7 @@ struct HomeView: View {
             SheetNewProject()
         }
         .onChange(of: projects.count) { oldCount, newCount in
-            if newCount > oldCount {
+            if newCount > oldCount && !reduceMotion {
                 withAnimation {
                     showStarAnimation = true
                 }
@@ -201,6 +203,8 @@ struct HomeView: View {
                     )
                     .frame(width: 400, height: 400)
                 }
+                .accessibilityHidden(true)
+                .allowsHitTesting(false)
             }
         }
     }

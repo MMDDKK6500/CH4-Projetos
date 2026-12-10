@@ -21,6 +21,7 @@ struct SheetOnBoarding: View {
                 VStack(spacing: 50) {
 
                     Text("Descubra tudo que o Zip oferece")
+                        .accessibilityAddTraits(.isHeader)
                         .font(.largeTitle.bold())
                         .multilineTextAlignment(.center)
                         .padding(.top, 50)
@@ -32,6 +33,7 @@ struct SheetOnBoarding: View {
                                 .scaledToFit()
                                 .foregroundStyle(Color.accent)
                                 .frame(width: 60, height: 60)
+                                .accessibilityHidden(true)
                             
                             Text(
                                 "Organize seus prazos e encontros. Visualize as datas importantes do projeto e saiba o que vem pela frente."
@@ -48,6 +50,7 @@ struct SheetOnBoarding: View {
                                 .scaledToFit()
                                 .foregroundStyle(Color.accent)
                                 .frame(width: 60, height: 60)
+                                .accessibilityHidden(true)
                             Text(
                                 "Não deixe nenhuma tarefa para trás. Crie lembretes para acompanhar o que precisa ser feito e quando."
                             )
@@ -62,6 +65,7 @@ struct SheetOnBoarding: View {
                                 .scaledToFit()
                                 .foregroundStyle(Color.accent)
                                 .frame(width: 60, height: 60)
+                                .accessibilityHidden(true)
                             Text(
                                 "Registre suas ideias e informações. Anote detalhes, referências e tudo o que for importante para o projeto."
                             )

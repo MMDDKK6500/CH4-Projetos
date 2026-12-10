@@ -48,6 +48,7 @@ struct CustomCalendarView: View {
             HStack {
                 Text(vm.monthYearFormatter.string(from: vm.selectedDate))
                     .font(.headline)
+                    .accessibilityAddTraits(.isHeader)
 
                 Spacer()
 
@@ -59,6 +60,8 @@ struct CustomCalendarView: View {
                         .fontWeight(.medium)
                         .foregroundStyle(Color.primary)
                 }
+                .frame(minWidth: 44, minHeight: 44)
+                .accessibilityLabel("Mês anterior")
                 .padding(.trailing, 8)
 
                 Button(action: {
@@ -69,6 +72,8 @@ struct CustomCalendarView: View {
                         .fontWeight(.medium)
                         .foregroundStyle(Color.primary)
                 }
+                .frame(minWidth: 44, minHeight: 44)
+                .accessibilityLabel("Próximo mês")
                 .padding(.leading, 8)
             }
             .padding(.bottom, 20)
@@ -80,6 +85,7 @@ struct CustomCalendarView: View {
                         .bold()
                         .foregroundStyle(.secondary)
                         .frame(maxWidth: .infinity)
+                        .accessibilityHidden(true)
                 }
             }
 
@@ -97,36 +103,44 @@ struct CustomCalendarView: View {
 
                 ForEach(1...vm.daysInMonth(date: vm.selectedDate), id: \.self) {
                     day in
-                    Text("\(day)")
-                        .font(.headline)
-                        .fontWeight(.medium)
-                        .frame(minWidth: 44, minHeight: 44)
-                        //                        .frame(maxWidth: .infinity)
-                        .background(vm.dayBackgroundColor(for: day))
-                        .foregroundColor(vm.dayForegroundColor(for: day))
-                        .clipShape(
-                            .circle
-                        )
-                        .overlay(
-                            Circle().stroke(
-                                .blue,
-                                lineWidth: Calendar.current.isDate(
-                                    vm.selectedDate,
-                                    equalTo: Date(),
-                                    toGranularity: .month
-                                )
-                                    && Calendar.current.isDate(
-                                        Date(),
-                                        equalTo: vm.date(withDay: day),
-                                        toGranularity: .day
-                                    ) ? 1 : 0
+                    Button {
+                        daySelect(vm.date(withDay: day))
+                        vm.selectDate(day: day)
+                    } label: {
+                        Text("\(day)")
+                            .font(.headline)
+                            .fontWeight(.medium)
+                            .frame(minWidth: 44, minHeight: 44)
+                            .background(vm.dayBackgroundColor(for: day))
+                            .foregroundColor(vm.dayForegroundColor(for: day))
+                            .clipShape(
+                                .circle
                             )
-                        )
+                            .overlay(
+                                Circle().stroke(
+                                    .blue,
+                                    lineWidth: Calendar.current.isDate(
+                                        vm.selectedDate,
+                                        equalTo: Date(),
+                                        toGranularity: .month
+                                    )
+                                        && Calendar.current.isDate(
+                                            Date(),
+                                            equalTo: vm.date(withDay: day),
+                                            toGranularity: .day
+                                        ) ? 1 : 0
+                                )
+                            )
 
-                        .onTapGesture {
-                            daySelect(vm.date(withDay: day))
-                            vm.selectDate(day: day)
-                        }
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(vm.date(withDay: day).formatted(date: .complete, time: .omitted))
+                    .accessibilityValue(dayAccessibilityValue(day))
+                    .accessibilityAddTraits(
+                        Calendar.current.isDate(vm.selectedDate, inSameDayAs: vm.date(withDay: day))
+                            ? [.isSelected] : []
+                    )
+
                 }
             }
 
@@ -147,4 +161,11 @@ struct CustomCalendarView: View {
         .padding()
     }
 
+    private func dayAccessibilityValue(_ day: Int) -> String {
+        var details: [String] = []
+        if Calendar.current.isDateInToday(vm.date(withDay: day)) { details.append("Hoje") }
+        if vm.hasNote(on: day) { details.append("Com anotações") }
+        if vm.hasTask(on: day) { details.append("Com tarefas") }
+        return details.joined(separator: ", ")
+    }
 }

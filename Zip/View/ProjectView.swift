@@ -31,6 +31,7 @@ struct ProjectView: View {
             VStack(alignment: .leading) {
                 VStack(alignment: .leading) {
                     Text("Cronograma")
+                        .accessibilityAddTraits(.isHeader)
                         .font(.title3)
                         .bold()
                         .foregroundStyle(vm.textColor)
@@ -85,6 +86,7 @@ struct ProjectView: View {
                                             Image(systemName: "chevron.right")
                                                 .fontWeight(.medium)
                                                 .foregroundStyle(.secondary)
+                                                .accessibilityHidden(true)
                                         }
                                         if vm.dailyNotes.last != note {
                                             Rectangle()
@@ -172,10 +174,11 @@ struct ProjectView: View {
                 )
 
                 Text("Tarefas do projeto \(vm.project.name)")
+                    .accessibilityAddTraits(.isHeader)
                     .font(.title2.bold())
                     .padding(.vertical, 18)
 
-                Picker("", selection: $vm.segmented) {
+                Picker("Status das tarefas", selection: $vm.segmented) {
                     Text("A Fazer").tag(TaskStatus.toDo)
                     Text("Em Andamento").tag(TaskStatus.inProgress)
                     Text("Concluído").tag(TaskStatus.completed)
@@ -224,10 +227,10 @@ struct ProjectView: View {
 
         .toolbar {
             ToolbarItemGroup(placement: .topBarTrailing) {
-                Button("", systemImage: "plus") {
+                Button("Adicionar tarefa ou anotação", systemImage: "plus") {
                     creatingNewTask.toggle()
                 }
-                Menu("", systemImage: "ellipsis") {
+                Menu("Opções do projeto", systemImage: "ellipsis") {
                     Button("Editar projeto", systemImage: "pencil") {
 
                         editProject.toggle()

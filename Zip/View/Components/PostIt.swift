@@ -64,6 +64,14 @@ struct PostIt: View {
                         .foregroundColor(task.getColorPalette().tag)
                 )
         )
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(task.title)
+        .accessibilityValue("\(viewModel.subtitle), \(task.text), \(task.status?.toString ?? "")")
+        .accessibilityAction(named: Text("Editar tarefa")) { editTask = true }
+        .accessibilityAction(named: Text("Marcar como a fazer")) { updateTaskStatus(to: .toDo) }
+        .accessibilityAction(named: Text("Marcar como em andamento")) { updateTaskStatus(to: .inProgress) }
+        .accessibilityAction(named: Text("Marcar como concluído")) { updateTaskStatus(to: .completed) }
+        .accessibilityAction(named: Text("Deletar tarefa")) { confirmationShown = true }
         .contextMenu {
             Menu("Alterar Status", systemImage: "arrow.triangle.2.circlepath") {
                 Button("A Fazer") { updateTaskStatus(to: .toDo) }

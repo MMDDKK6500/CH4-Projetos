@@ -23,8 +23,10 @@ struct WelcomeView: View {
                 .scaledToFit()
                 .frame(width: 150, height: 150)
                 .cornerRadius(24)
+                .accessibilityHidden(true)
 
             Text("Bem-Vindo ao Zip")
+                .accessibilityAddTraits(.isHeader)
                 .font(.largeTitle.bold())
 
             Spacer()

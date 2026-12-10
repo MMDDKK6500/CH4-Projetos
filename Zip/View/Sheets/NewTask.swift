@@ -32,6 +32,7 @@ struct NewTask: View {
                         text: $vm.descriptionTask,
                         axis: .vertical
                     )
+                    .accessibilityLabel("Descrição da tarefa")
                     .lineLimit(6...6)
                     .onChange(
                         of: vm.descriptionTask,
@@ -47,18 +48,20 @@ struct NewTask: View {
                     HStack {
                         Text("Dia Inteiro")
                         Spacer()
-                        Toggle(isOn: $vm.toggleAllDay) {}
+                        Toggle("Dia inteiro", isOn: $vm.toggleAllDay)
+                            .labelsHidden()
                             .tint(Color.lightBlue)
                     }
                     HStack {
                         Text("Começa")
                         Spacer()
                         DatePicker(
-                            "",
+                            "Início da tarefa",
                             selection: $vm.startDate,
                             displayedComponents: vm.toggleAllDay
                                 ? [.date] : [.date, .hourAndMinute]
                         )
+                        .labelsHidden()
                     }
                     .onAppear {
                         NotificationManager.shared.requestAuthorization()
@@ -68,11 +71,12 @@ struct NewTask: View {
                         Text("Termina")
                         Spacer()
                         DatePicker(
-                            "",
+                            "Término da tarefa",
                             selection: $vm.endDate,
                             displayedComponents: vm.toggleAllDay
                                 ? [.date] : [.date, .hourAndMinute]
                         )
+                        .labelsHidden()
                     }
 
                     Picker("Notificação", selection: $vm.selectionNotification)
@@ -112,10 +116,10 @@ struct NewTask: View {
         }
         .toolbar {
             ToolbarItem(placement: .cancellationAction) {
-                Button("", systemImage: "xmark", role: .cancel) { dismiss() }
+                Button("Cancelar", systemImage: "xmark", role: .cancel) { dismiss() }
             }
             ToolbarItem(placement: .confirmationAction) {
-                Button("", systemImage: "checkmark") {
+                Button("Salvar", systemImage: "checkmark") {
 
                     vm.createTask(
                         project: project,

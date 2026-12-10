@@ -44,10 +44,10 @@ struct NewNote: View {
 
         .toolbar {
             ToolbarItem(placement: .cancellationAction) {
-                Button("", systemImage: "xmark", role: .cancel) { dismiss() }
+                Button("Cancelar", systemImage: "xmark", role: .cancel) { dismiss() }
             }
             ToolbarItem(placement: .confirmationAction) {
-                Button("", systemImage: "checkmark") {
+                Button("Salvar", systemImage: "checkmark") {
                     if !vm.createNote(
                         project: project,
                         selectedDate: selectedDate,

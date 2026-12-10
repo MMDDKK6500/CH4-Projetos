@@ -91,6 +91,7 @@ struct SheetNewProject: View {
                             }
                         }
                     }
+                    .accessibilityLabel(image == nil ? "Adicionar foto do projeto" : "Alterar foto do projeto")
                     .onChange(of: photoSelection) { oldValue, newValue in
                         guard let newValue else { return }
                         changeImage(to: newValue)
@@ -127,7 +128,7 @@ struct SheetNewProject: View {
                     }
                     HStack {
                         Text("Começa")
-                        DatePicker("", selection: $startDate)
+                        DatePicker("Início do projeto", selection: $startDate).labelsHidden()
                             .onChange(of: [startDate, endDate]) {
                                 if endDate < startDate {
                                     endDate = startDate
@@ -136,7 +137,7 @@ struct SheetNewProject: View {
                     }
                     HStack {
                         Text("Termina")
-                        DatePicker("", selection: $endDate)
+                        DatePicker("Término do projeto", selection: $endDate).labelsHidden()
                     }
                 }
             }
@@ -144,12 +145,12 @@ struct SheetNewProject: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("", systemImage: "xmark", role: .cancel) {
+                    Button("Cancelar", systemImage: "xmark", role: .cancel) {
                         dismiss()
                     }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("", systemImage: "checkmark") {
+                    Button("Salvar", systemImage: "checkmark") {
                         if titleProject.isEmpty || descriptionProject.isEmpty {
                             createError.toggle()
                         } else {
